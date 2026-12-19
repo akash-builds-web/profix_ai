@@ -1,0 +1,32 @@
+{
+  "request": {
+    "caseId": "C-conflict",
+    "question": "Is Asha eligible for the Nexa placement drive?",
+    "documents": [
+      {
+        "id": "D1",
+        "text": "Final policy: Nexa requires a CGPA of at least 7.0 and zero active backlogs."
+      },
+      {
+        "id": "D3",
+        "text": "Official record: Asha's CGPA is 7.2."
+      },
+      {
+        "id": "D6",
+        "text": "Official record: Asha's CGPA is 6.5."
+      },
+      {
+        "id": "D5",
+        "text": "Official record: Asha has zero active backlogs."
+      }
+    ]
+  },
+  "response": {
+    "decision": "insufficient_info",
+    "evidence": [
+      "D1",
+      "D3",
+      "D6"
+    ]
+  }
+}

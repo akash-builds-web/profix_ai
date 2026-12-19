@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API docs - PROOFIX AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>.doc{max-width:820px;margin:0 auto;padding:28px}.doc h2{margin-top:30px}.doc code{background:var(--panel);padding:1px 6px;border-radius:6px}.back{display:inline-block;margin-bottom:10px}</style></head>
+<body><main class="doc">
+<a class="back" href="index.html">Back to dashboard</a>
+<h2 style="margin-top:0">POST /api/context-war</h2>
+<p class="lead">Send a case ID, a question and up to 30 records. The API returns a decision and the smallest set of records that proves it.</p>
+
+<h3>Request</h3>
+<pre>{
+  "caseId": "C001",
+  "question": "Is Asha eligible for the Nexa placement drive?",
+  "documents": [
+    { "id": "D1", "text": "Final policy: Nexa requires a CGPA of at least 7.0 and zero active backlogs." },
+    { "id": "D2", "text": "Draft policy: Nexa requires a CGPA of at least 7.5." },
+    { "id": "D3", "text": "Official record: Asha's CGPA is 7.2." },
+    { "id": "D5", "text": "Official record: Asha has zero active backlogs." }
+  ]
+}</pre>
+<p class="hint">Each record needs a unique <code>id</code>. The text can be in <code>text</code>, <code>content</code> or <code>body</code>.</p>
+
+<h3>Response</h3>
+<pre>{ "decision": "eligible", "evidence": ["D1", "D3", "D5"] }</pre>
+
+<h3>Decisions</h3>
+<div class="card"><table>
+<tr><td><b>eligible</b></td><td>Every mandatory condition is proven by current, authoritative records.</td></tr>
+<tr><td><b>ineligible</b></td><td>One official record proves a disqualifying condition.</td></tr>
+<tr><td><b>insufficient_info</b></td><td>Evidence is missing, or equal-authority records conflict.</td></tr></table></div>
+
+<h3>Evidence rules</h3>
+<p>1 to 5 distinct IDs, all present in the request. The engine never returns duplicates, unknown IDs or more than five.</p>
+
+<h3>Errors</h3>
+<div class="card"><table>
+<tr><td><code>400</code></td><td>Invalid request: missing or duplicate IDs, or no documents.</td></tr>
+<tr><td><code>405</code></td><td>Any method other than POST.</td></tr></table></div>
+
+<h3>Try it</h3>
+<pre>curl -X POST https://YOUR-DOMAIN.vercel.app/api/context-war \
+  -H "Content-Type: application/json" \
+  -d '{"caseId":"C001","question":"Is Asha eligible for Nexa?","documents":[{"id":"D1","text":"Final policy: Nexa requires a CGPA of at least 7.0 and zero active backlogs."},{"id":"D3","text":"Official record: Asha CGPA is 7.2."},{"id":"D5","text":"Official record: Asha has zero active backlogs."}]}'</pre>
+</main></body></html>
